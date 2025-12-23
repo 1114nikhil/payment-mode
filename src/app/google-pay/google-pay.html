@@ -1,0 +1,38 @@
+<div class="constainer">
+    <header>
+        <h1>Welcome</h1>
+        <div class="arow-container">
+            <div class="arrow">
+                <p>Click the button to pay now</p>
+            </div>
+        </div>
+    </header>
+
+    <div style="display:flex; flex-direction:column;align-items:center;">
+        <img src="assets/sneaker.jpeg" alt="Pink shoes" style="width:150px; margin-top:50px;">
+        <button mat-fab (click)="AddShoesToCart()" style="width:150px;margin-top:50px;">
+            Add shoes to cart
+        </button>
+    </div>
+    @if(showGooglePay){
+        <div style="padding:5%">
+            <google-pay-button
+                environment="TEST"
+                buttonType="buy"
+                buttonSizeMode="fill"
+                buttonColor="black"
+                buttonSizeMode="static"
+                [paymentRequest]="paymentRequest"
+                (loadpaymentdata)="onLoadPaymentData($event)"
+                (error)="onError($event)"
+                [paymentAuthorizedCallback]="onPaymentAuthorized"
+                [paymentDataChangedCallback]="onPaymentDataChanged"
+
+            ></google-pay-button>
+
+        </div>
+    }
+    @for(item of itemList; track item.item){
+        <div>{{item.item}} {{item.price}}</div>
+    }
+</div>
